@@ -377,7 +377,7 @@ export const places: Place[] = [
     cuisine: ["Bistro", "Continental", "Cafe"], timings: "10:00 AM – 11:00 PM",
     openHour: 10, closeHour: 23, rating: 4.4, priceRange: 2, diet: "veg",
     tags: ["Pure Veg", "Cafe", "Date Night"],
-    image: img(photos.italian), gallery: [img(photos.italian), img(photos.cafe), img(photos.pasta || photos.italian)],
+    image: img(photos.italian), gallery: [img(photos.italian), img(photos.cafe), img(photos.italian, 2)],
     lat: 20.0028, lng: 73.7681, phone: "+91 95270 33333",
     menu: cafeMenu("fb"),
   },
