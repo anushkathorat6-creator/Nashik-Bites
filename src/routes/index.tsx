@@ -23,10 +23,10 @@ export const Route = createFileRoute("/")({
 });
 
 const popularDishes = [
-  { name: "Misal Pav", from: "Sadhana Misal", img: misalImg, tag: "Nashik Special" },
-  { name: "Chicken Biryani", from: "Yahoo Hotel", img: biryaniImg, tag: "Bestseller" },
-  { name: "Tandoori Chicken", from: "Barbeque Nation", img: tandooriImg, tag: "Smoky Hot" },
-  { name: "Cutting Chai", from: "Chai Tapri", img: chaiImg, tag: "Classic" },
+  { name: "Misal Pav", from: "Sadhana Misal", img: misalImg, tag: "Nashik Special", placeId: "sadhana-misal" },
+  { name: "Chicken Biryani", from: "Yahoo Hotel", img: biryaniImg, tag: "Bestseller", placeId: "yahoo-hotel" },
+  { name: "Tandoori Chicken", from: "Barbeque Nation", img: tandooriImg, tag: "Smoky Hot", placeId: "barbeque-nation" },
+  { name: "Cutting Chai", from: "Chai Tapri", img: chaiImg, tag: "Classic", placeId: "chai-tapri" },
 ];
 
 function Landing() {
@@ -94,18 +94,23 @@ function Landing() {
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             {popularDishes.map((d) => (
-              <div key={d.name} className="group relative overflow-hidden rounded-2xl aspect-[4/5] shadow-card hover-lift cursor-pointer">
+              <Link key={d.name} to="/place/$placeId" params={{ placeId: d.placeId }}
+                className="group relative overflow-hidden rounded-2xl aspect-[4/5] shadow-card hover-lift cursor-pointer block">
                 <img src={d.img} alt={d.name} loading="lazy"
                      className="h-full w-full object-cover img-zoom" />
                 <div className="absolute inset-0 bg-gradient-overlay" />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
                 <span className="absolute top-3 left-3 rounded-full bg-turmeric/95 px-2.5 py-1 text-[10px] font-bold uppercase text-charcoal">
                   {d.tag}
                 </span>
                 <div className="absolute bottom-0 p-5 text-white">
                   <h3 className="font-display text-2xl font-bold leading-tight">{d.name}</h3>
                   <p className="text-xs text-white/80 mt-1">at {d.from}</p>
+                  <p className="text-xs text-turmeric font-semibold mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1">
+                    View Restaurant →
+                  </p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
