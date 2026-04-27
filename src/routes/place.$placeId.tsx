@@ -34,7 +34,8 @@ export const Route = createFileRoute("/place/$placeId")({
 });
 
 function PlacePage() {
-  const { place } = Route.useLoaderData();
+  const data = Route.useLoaderData() as { place: NonNullable<ReturnType<typeof getPlaceById>> };
+  const { place } = data;
   const [tab, setTab] = useState<"menu" | "reserve" | "info">("menu");
   const addItem = useCart((s) => s.addItem);
   const open = isOpen(place);
