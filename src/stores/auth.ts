@@ -49,14 +49,16 @@ export const useAuth = create<AuthStateInternal>()(
           id: crypto.randomUUID(),
           name, email, phone, password, preferences: [],
         };
-        set({ _users: [...get()._users, newUser], user: { ...newUser, password: undefined as never } });
+        const { password: _p, ...publicUser } = newUser;
+        set({ _users: [...get()._users, newUser], user: publicUser });
       },
       login: async (email, password) => {
         const found = get()._users.find(
           (u) => u.email.toLowerCase() === email.toLowerCase() && u.password === password
         );
         if (!found) throw new Error("Invalid email or password");
-        set({ user: { ...found, password: undefined as never } });
+        const { password: _p, ...publicUser } = found;
+        set({ user: publicUser });
       },
       logout: () => set({ user: null }),
       updateProfile: (patch) => {
